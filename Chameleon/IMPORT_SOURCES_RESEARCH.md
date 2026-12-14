@@ -14,6 +14,8 @@ Researched Dec 2026. Companion to `IMPORT_MAPPING_PLAN.md` + `IMPORT_MAPPING_DET
 | Octocon shutdown announced | ⚠️ reported in research, not independently verified — re-check before deprecating our Octocon importer |
 | OpenPlural/PluralPort v0.1 convergence (adopters: Prism, Sheaf, PluralSpace, Oceans Symphony, Ourcana) | ✅ spec repo + adopter statements |
 
+**Frontend plan:** SP, Octocon, and Berrytree move into a planned **"Legacy & discontinued apps"** tier in the import picker (file-only for SP; Octocon pending shutdown confirmation; Berrytree pre-saved files / converter output). Full spec: `IMPORT_MAPPING_PLAN.md` → **Phase 8: Legacy Import Tier**.
+
 ---
 
 ## Systemiser object map (what connects to what)

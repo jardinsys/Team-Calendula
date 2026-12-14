@@ -156,6 +156,37 @@ The preview should show:
 
 ---
 
+## Phase 8: Legacy Import Tier (frontend + backend) — PLANNED
+
+Some sources are defunct or dying but users still hold their export files. Keep them importable under a separate **"Legacy & discontinued apps"** section in the import picker instead of hiding them or mixing them into the main list.
+
+### Status classification (Dec 2026)
+
+| Source | Tier | Reason | Surviving import path |
+|---|---|---|---|
+| PluralKit | active | API alive | API + file (unchanged) |
+| Tupperbox | active | bot export works | file only (unchanged) |
+| **Simply Plural** | **legacy** | servers shut down **July 1, 2026** (Apparyllis official) | **file only** (`export_*.json` + avatar zip) — file parser already built |
+| **Octocon** | **legacy-probable** | shutdown reported, not independently verified | keep API + file for now; flip to file-only once shutdown confirmed |
+| **Berrytree** | **legacy-defunct** | unpublished from Play (July 2026), server unreachable since ~Aug 2026 | pre-saved JSON exports only — either via PluralPort Converter output (no new parser) or direct `berrytree` JSON parser (later) |
+
+### Frontend changes (`ImportPage.jsx`, `RegistrationImportPage.jsx` — the `SOURCES` array)
+
+1. Add `tier: 'active' | 'legacy'` to each source entry (default `'active'`).
+2. Source picker renders two groups: the main list, then a **collapsed "Legacy & discontinued apps"** section with a one-line status note per source (e.g. "Simply Plural shut down July 2026 — file exports still import fully").
+3. Simply Plural: remove/disable the `api` method (render disabled with tooltip "SP servers shut down Jul 1, 2026"); keep file + avatar zip methods.
+4. Octocon: keep both methods + status note; single flag flip when confirmed dead.
+5. Berrytree: new legacy source entry, **file-only**, accepting both raw Berrytree JSON and PluralPort-converted files (auto-detect routes `pluralport_version` payloads to the PluralPort importer when it exists).
+6. Legacy section help text links to the "Where do I get my export?" docs per app.
+
+### Backend changes (`api/routes/import.js`, `import_functions.js`)
+
+- Add `'berrytree'` to `validSources` (file-only) when the parser lands; `'pluralport'` likewise.
+- SP **API** path: keep the code but return a clean 410-style error ("Simply Plural servers shut down July 1, 2026 — use a file export from before shutdown") instead of a confusing timeout/500. Cheap, prevents dead-end UX.
+- No other behavior change: file parsers for SP/Octocon are unaffected by their parent apps' status.
+
+---
+
 ## Open Questions
 
 1. **SP `customFields` mapping** — Should we map all known fields (Age, System Role, etc.) or just Age?
